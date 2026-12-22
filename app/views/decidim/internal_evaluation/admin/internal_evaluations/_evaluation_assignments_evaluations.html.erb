@@ -33,6 +33,16 @@
           <%= render partial: "/decidim/internal_evaluation/admin/internal_evaluations/form", object: f, locals: { modal_id: "evaluateModal-#{evaluation_assignment.id}" } %>
         <% end %>
       <% end %>
+
+      <% if internal_evaluation.present? && allowed_to?(:destroy, :internal_evaluation, { proposal:, internal_evaluation: }, [Decidim::InternalEvaluation::Admin::Permissions]) %>
+        <%= icon_link_to(
+              "arrow-go-back-line",
+              proposal_internal_evaluation_path(proposal, internal_evaluation),
+              t(".delete_evaluation"),
+              method: :delete,
+              data: { confirm: t(".delete_evaluation_confirm"), action: "delete-evaluation" }
+            ) %>
+      <% end %>
     <% end %>
 
     <% if allowed_to? :unassign_from_evaluator, :proposals, evaluator: evaluation_assignment.evaluator %>

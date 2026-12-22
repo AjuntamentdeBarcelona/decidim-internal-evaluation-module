@@ -5,6 +5,7 @@ locales: [en]
 
 ignore_unused:
   - decidim.admin.filters.proposals.evaluated_by_user.*
+  - decidim.internal_evaluation.admin_log.internal_evaluation.*
   - decidim.proposals.models.proposal.fields.evaluators
 
 ignore_missing:

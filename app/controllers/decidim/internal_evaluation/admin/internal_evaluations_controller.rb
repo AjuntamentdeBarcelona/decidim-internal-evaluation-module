@@ -28,7 +28,7 @@ module Decidim
         end
 
         def update
-          enforce_permission_to(:create, :internal_evaluation, proposal:)
+          enforce_permission_to(:update, :internal_evaluation, proposal:, internal_evaluation:)
 
           @internal_evaluation_form = form(InternalEvaluationForm).from_params(params)
 
@@ -44,6 +44,22 @@ module Decidim
                 scope: "decidim.internal_evaluation.admin",
                 message: @form.errors.full_messages.join(", ")
               )
+              redirect_to decidim_proposals.proposal_path(id: proposal.id)
+            end
+          end
+        end
+
+        def destroy
+          enforce_permission_to(:destroy, :internal_evaluation, proposal:, internal_evaluation:)
+
+          DestroyInternalEvaluation.call(internal_evaluation, current_user) do
+            on(:ok) do
+              flash[:notice] = I18n.t("internal_evaluations.destroy.success", scope: "decidim.internal_evaluation.admin")
+              redirect_to decidim_proposals.proposal_path(id: proposal.id)
+            end
+
+            on(:invalid) do
+              flash[:alert] = I18n.t("internal_evaluations.destroy.error", scope: "decidim.internal_evaluation.admin")
               redirect_to decidim_proposals.proposal_path(id: proposal.id)
             end
           end
