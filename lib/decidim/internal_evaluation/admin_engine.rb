@@ -15,7 +15,7 @@ module Decidim
         Decidim::Proposals::AdminEngine.class_eval do
           routes do
             resources :proposals, only: [] do
-              resources :internal_evaluations, only: [:create, :update], controller: "/decidim/internal_evaluation/admin/internal_evaluations"
+              resources :internal_evaluations, only: [:create, :update, :destroy], controller: "/decidim/internal_evaluation/admin/internal_evaluations"
             end
           end
         end

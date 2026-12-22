@@ -18,6 +18,13 @@ en:
           create:
             error: "There was a problem creating the internal evaluation: %{message}"
             success: Internal evaluation successfully created.
+          destroy:
+            error: There was a problem deleting the internal evaluation.
+            success: Internal evaluation successfully deleted.
+          evaluation_assignments_evaluations:
+            delete_evaluation: Delete evaluation
+            delete_evaluation_confirm: Are you sure you want to delete your evaluation? The proposal will be pending evaluation again.
+            edit_evaluation: Edit evaluation
           form:
             save: Save
             status: Status
@@ -33,8 +40,11 @@ en:
           update:
             error: "There was a problem updating the internal evaluation: %{message}"
             success: Internal evaluation successfully updated.
-          evaluation_assignments_evaluations:
-            edit_evaluation: Edit evaluation
+      admin_log:
+        internal_evaluation:
+          create: "%{user_name} created their internal evaluation of the %{resource_name} proposal"
+          delete: "%{user_name} deleted their internal evaluation of the %{resource_name} proposal"
+          update: "%{user_name} updated their internal evaluation of the %{resource_name} proposal"
     proposals:
       admin:
         exports:
